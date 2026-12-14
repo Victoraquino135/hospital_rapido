@@ -4,9 +4,57 @@ Sistema acadêmico (MVP) criado para reduzir filas presenciais de agendamento em
 
 Todos os dados de demonstração são fictícios. O projeto não substitui sistemas oficiais de saúde e não é um prontuário eletrônico.
 
+> **Projeto acadêmico em equipe.** Victor Maranha de Aquino participou do desenvolvimento frontend, backend e da documentação, utilizando OpenAI Codex como ferramenta de desenvolvimento assistido por inteligência artificial. O uso de IA não substituiu a revisão, os testes e as decisões da equipe, e não implica que todo o código tenha sido escrito manual ou individualmente.
+
 - **Repositório:** https://github.com/Victoraquino135/hospital_rapido
 - **Última revisão:** 16/11/2026
 - **Protótipo externo:** nenhum link de protótipo foi localizado no projeto; a implementação Flutter é a referência visual atual.
+
+## Visão rápida
+
+- **Problema abordado:** filas e dificuldade de organização do agendamento e do atendimento em uma UBS;
+- **Solução acadêmica:** aplicação com acesso por perfil, agenda, check-in, triagem, fila, atendimento e administração;
+- **Frontend:** Flutter para Web e Windows;
+- **Backend:** FastAPI, Python e SQLAlchemy;
+- **Persistência:** SQLite no ambiente acadêmico local;
+- **Qualidade:** testes de backend e frontend, análise estática e documentação técnica;
+- **Escopo:** demonstração acadêmica com dados fictícios, sem integração com o SUS ou uso clínico real.
+
+## Capturas reais
+
+As imagens abaixo foram obtidas da aplicação em execução local, usando exclusivamente as contas e os cenários fictícios fornecidos pelo projeto.
+
+| Acesso e paciente | Operação e atendimento |
+| --- | --- |
+| ![Tela de login do UBS Rápida com campos de CPF e senha](docs/04_telas/capturas/ubs-rapida-login.jpg) | ![Painel administrativo com indicadores fictícios do fluxo de atendimento](docs/04_telas/capturas/ubs-rapida-administracao.jpg) |
+| ![Painel inicial do paciente fictício](docs/04_telas/capturas/ubs-rapida-paciente-dashboard.jpg) | ![Painel médico com paciente fictício aguardando atendimento](docs/04_telas/capturas/ubs-rapida-painel-medico.jpg) |
+
+![Primeira etapa do fluxo real de agendamento de consulta](docs/04_telas/capturas/ubs-rapida-agendamento.jpg)
+
+## Arquitetura resumida
+
+```mermaid
+flowchart LR
+    U[Usuário] --> F[Frontend Flutter]
+    F -->|HTTP / JSON| A[API FastAPI]
+    A --> S[Serviços e regras de negócio]
+    S --> O[SQLAlchemy]
+    O --> D[(SQLite local)]
+    A --> E[Serviço de e-mail opcional]
+```
+
+O frontend apresenta os fluxos de cada perfil e consome a API. O backend concentra autenticação, autorização, validações e regras de negócio. O SQLAlchemy faz a persistência no SQLite local; o envio de e-mail é configurado separadamente e simulado nos testes automatizados.
+
+## Participação e uso de IA
+
+Minha participação no projeto acadêmico em equipe incluiu:
+
+- desenvolvimento de interfaces e fluxos no frontend Flutter;
+- desenvolvimento e integração de funcionalidades do backend em Python/FastAPI;
+- elaboração, organização e revisão da documentação técnica;
+- uso do OpenAI Codex para apoiar implementação, análise, documentação e revisão de código.
+
+O desenvolvimento assistido por IA foi conduzido com prompts estruturados e revisão humana. Esta descrição não afirma autoria individual de todo o projeto nem que todo o código foi produzido manualmente.
 
 ## Tecnologias
 
@@ -127,7 +175,7 @@ Consulte o [roteiro de demonstração](docs/ROTEIRO_DEMONSTRACAO.md) para a sequ
 - `scripts/`: implementação interna do iniciador oficial;
 - `tests/`: validações do iniciador e da estrutura na raiz;
 - `INICIAR_TUDO.bat`: iniciador oficial;
-- `scripts/iniciar-supervisionado.ps1`: script interno usado pelo iniciador oficial.
+- `scripts/iniciar.ps1`: script interno usado pelo iniciador oficial.
 
 Consulte o [índice da documentação](docs/README.md) e a [estrutura detalhada](docs/ESTRUTURA_DO_PROJETO.md).
 
@@ -155,6 +203,8 @@ O sistema implementa cadastro, autenticação, agendamento, cancelamento, reagen
 Não fazem parte do escopo: prontuário completo, medicamentos, vacinação, exames, telemedicina, pagamentos, integrações SUS/e-SUS, WhatsApp, SMS, IA clínica ou painel público/TV. O painel público é melhoria futura, não requisito do MVP entregue.
 
 ## Testes
+
+Os números abaixo são registros da versão 0.1.0 presentes na documentação do projeto. Eles não representam uma execução automática realizada a cada visualização deste README. Consulte o relatório para conhecer o ambiente, o escopo e as validações manuais ainda pendentes.
 
 Backend:
 
